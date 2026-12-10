@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#28223f">
+  <meta name="description" content="A Little Adventure to Remember: a pixel-art runner starring two friends, with a letter for Janani at the end.">
+  <title>A Little Adventure to Remember</title>
+  <link rel="stylesheet" href="adventure.css">
+</head>
+<body data-screen="start">
+  <main class="app-shell">
+    <header class="game-header">
+      <div class="brand-mark"><span class="brand-pixel" aria-hidden="true"></span><span>OUR LITTLE WORLD<br>PIXEL ADVENTURE</span></div>
+      <div class="header-actions">
+        <button class="icon-button" id="sound-toggle" type="button" aria-label="Mute music and sound" title="Mute music and sound">♪</button>
+      </div>
+    </header>
+
+    <section class="screen start-screen" id="start-screen" aria-labelledby="game-title">
+      <canvas class="screen-canvas" id="title-canvas" aria-hidden="true"></canvas>
+      <div class="start-content">
+        <p class="kicker">TWO FRIENDS · ONE LITTLE WORLD</p>
+        <h1 class="game-title" id="game-title">A Little Adventure <span>to Remember</span></h1>
+        <p class="start-copy">You are Janani! Hop over rocks, duck under branches, and land on a sky tile. Then press HOP again for a higher, faster leap. Neha floats beside you and cheers you on.</p>
+        <div class="start-actions">
+          <button class="pixel-button" id="start-button" type="button" disabled>LOADING SPRITES...</button>
+          <button class="memory-nav-button next-page-button" id="next-page-button" type="button">NEXT PAGE: FAREWELL</button>
+        </div>
+        <p class="load-note" id="asset-status" aria-live="polite">Getting our two adventurers ready...</p>
+        <div class="control-legend" aria-label="Game controls">
+          <span><kbd>SPACE</kbd> / <kbd>↑</kbd> hop over rocks</span>
+          <span><kbd>↓</kbd> duck under branches</span>
+          <span><kbd>←</kbd> <kbd>→</kbd> scoot</span>
+          <span><kbd>P</kbd> pause anytime</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen game-screen" id="game-screen" aria-label="Adventure game" hidden>
+      <div class="hud">
+        <div class="hud-group">
+          <div class="hud-item" role="img" aria-label="Three hearts remaining"><span class="hud-label">LIVES</span><span class="life-row" id="life-row"><span class="life-heart" aria-hidden="true">♥</span><span class="life-heart" aria-hidden="true">♥</span><span class="life-heart" aria-hidden="true">♥</span></span></div>
+        </div>
+        <div class="hud-group">
+          <div class="hud-item"><span class="hud-label">TREASURES</span><span class="coin-total"><span class="coin-icon" aria-hidden="true"></span><span id="coin-count">000</span></span></div>
+          <div class="hud-item stage-name"><span class="hud-label">CHAPTER</span><span id="stage-title">The Little Beginning</span></div>
+          <div class="hud-item"><span class="hud-label">DISTANCE</span><span id="distance-count">0 m</span></div>
+          <div class="hud-item"><span class="hud-label">SCORE</span><span id="score-count">00000</span></div>
+          <button class="pause-button" id="pause-button" type="button">PAUSE</button>
+        </div>
+      </div>
+
+      <div class="world-frame" aria-label="Pixel-art adventure world">
+        <canvas id="game-canvas" aria-label="Janani running through the adventure with Neha floating beside her"></canvas>
+        <div class="toast" id="game-toast" aria-live="polite"></div>
+        <div class="screen-overlay" id="pause-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+          <div class="dialog-panel"><h2 id="pause-title">TIME FOR A TINY BREAK</h2><p>Your adventure is paused.</p><button class="pixel-button" id="resume-button" type="button">KEEP GOING</button><button class="pause-button" id="quit-pause-button" type="button">BACK TO TITLE</button></div>
+        </div>
+        <div class="screen-overlay" id="game-over-overlay" role="dialog" aria-modal="true" aria-labelledby="game-over-title" hidden>
+          <div class="dialog-panel"><h2 id="game-over-title">A LITTLE STUMBLE</h2><p>Every adventure deserves another try.</p><button class="pixel-button" id="game-over-button" type="button">TRY AGAIN</button></div>
+        </div>
+      </div>
+
+      <div class="touch-controls" aria-label="Touch game controls">
+        <button class="touch-button" id="left-button" type="button" aria-label="Move left">←</button>
+        <button class="touch-button" id="slide-button" type="button" aria-label="Duck under a branch">DUCK</button>
+        <button class="touch-button action" id="jump-button" type="button" aria-label="Hop over a rock">HOP</button>
+        <button class="touch-button" id="right-button" type="button" aria-label="Move right">→</button>
+      </div>
+    </section>
+
+    <section class="screen ending-screen" id="ending-screen" aria-label="A letter for Janani" hidden>
+      <canvas class="screen-canvas" id="ending-canvas" aria-hidden="true"></canvas>
+      <div class="ending-content">
+        <p class="ending-kicker">THE LAST LITTLE CHAPTER</p>
+        <div class="envelope" id="envelope" aria-hidden="true"><div class="envelope-back"></div><div class="envelope-flap"></div><span class="envelope-heart">♥</span></div>
+        <div class="letter-panel" id="letter-panel" role="region" aria-label="Letter for Janani"><p class="letter-copy" id="letter-copy"></p></div>
+        <div class="ending-footer" id="ending-footer">
+          <p class="ending-tagline">Some adventures end, but beautiful memories stay forever. ❤️</p>
+          <div class="ending-actions">
+            <button class="pixel-button" id="play-again-button" type="button">PLAY AGAIN</button>
+            <button class="pixel-button" id="memories-button" type="button">OUR LITTLE MEMORIES</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen memory-screen" id="memory-screen" aria-labelledby="memory-title" hidden>
+      <div class="memory-content">
+        <div class="memory-page-top">
+          <div>
+            <p class="memory-eyebrow">A little note from Neha</p>
+            <h2 class="memory-title" id="memory-title">Our little memories</h2>
+          </div>
+          <button class="memory-nav-button" id="memory-back-button" type="button">Back to the letter</button>
+        </div>
+        <div class="memories-hero">
+          <canvas class="screen-canvas" id="memory-canvas" aria-label="The two friends waving together"></canvas>
+          <p>Once upon a time, two little characters went on an adventure. And this one will always be remembered.</p>
+        </div>
+
+        <section class="memory-section memory-opening">
+          <p class="memory-eyebrow">From Chennai, with love</p>
+          <h3>Bye for now, Janani.</h3>
+          <p>July 7 was supposed to be just another first day. Then I met you, and somehow office breaks turned into our favorite part of the day.</p>
+        </section>
+
+        <section class="memory-wish" aria-labelledby="memory-wish-title">
+          <div>
+            <p class="memory-eyebrow">Your next chapter</p>
+            <h3 id="memory-wish-title">Have a great career and beautiful days ahead!</h3>
+          </div>
+          <div class="memory-route">
+            <div><b>Chennai</b><span>where our story started</span></div>
+            <span class="memory-route-stars" aria-hidden="true">✦ · · · · · · ✦</span>
+            <div class="memory-route-end"><b>Coimbatore</b><span>your next big chapter</span></div>
+          </div>
+        </section>
+
+        <section class="memory-section" aria-labelledby="memory-photos-title">
+          <p class="memory-eyebrow">Proof we had the best breaks</p>
+          <h3 id="memory-photos-title">A few favorite frames</h3>
+          <div class="memory-gallery">
+            <figure><img src="images/photo-1.jpg" alt="Caught mid-smile" loading="lazy"><figcaption>Caught mid-smile</figcaption></figure>
+            <figure><img src="images/photo-2.jpg" alt="Flowers and big smiles" loading="lazy"><figcaption>Flowers and big smiles</figcaption></figure>
+            <figure><img src="images/photo-3.jpg" alt="Walking around the building" loading="lazy"><figcaption>Walking around the building</figcaption></figure>
+            <figure><img src="images/photo-4.jpg" alt="A dressed-up day together" loading="lazy"><figcaption>A dressed-up day together</figcaption></figure>
+            <figure><img src="images/photo-5.jpg" alt="Onam clicks" loading="lazy"><figcaption>Onam clicks</figcaption></figure>
+            <figure><img src="images/photo-6.jpg" alt="Dance practice and us" loading="lazy"><figcaption>Dance practice and us</figcaption></figure>
+          </div>
+        </section>
+
+        <section class="memory-section" aria-labelledby="memory-video-title">
+          <p class="memory-eyebrow">A favorite moment, moving</p>
+          <h3 id="memory-video-title">Some memories need a play button</h3>
+          <video class="memory-video" controls playsinline preload="metadata" aria-label="A favorite memory with Janani">
+            <source src="WhatsApp%20Video%202026-12-10%20at%201.39.52%20PM.mp4" type="video/mp4">
+            Your browser does not support video playback. <a href="WhatsApp%20Video%202026-12-10%20at%201.39.52%20PM.mp4">Open the video</a> instead.
+          </video>
+        </section>
+
+        <section class="memory-section" aria-labelledby="memory-story-title">
+          <p class="memory-eyebrow">The beginning of us</p>
+          <h3 id="memory-story-title">It started with an internship</h3>
+          <p>Somewhere between lunch queues, staircase gossip, games, little walks around the building and dance practice, a work friendship became one of my favorite parts of life in Chennai. We made ordinary office days feel like they had their own little story.</p>
+        </section>
+
+        <section class="memory-section" aria-labelledby="memory-miss-title">
+          <p class="memory-eyebrow">What I'll miss</p>
+          <h3 id="memory-miss-title">Little stops along our story</h3>
+          <p class="memory-trail-hint">Pick a moment to open it.</p>
+          <div class="memory-trail" aria-label="Favorite friendship memories">
+            <details class="memory-stop" name="friendship-memories">
+              <summary><span class="memory-stop-number">01</span><span class="memory-stop-title">The break-time reset</span><span class="memory-stop-icon" aria-hidden="true">+</span></summary>
+              <p>Our break-time conversations and games could make even the longest workday feel lighter.</p>
+            </details>
+            <details class="memory-stop" name="friendship-memories">
+              <summary><span class="memory-stop-number">02</span><span class="memory-stop-title">One more lap</span><span class="memory-stop-icon" aria-hidden="true">+</span></summary>
+              <p>A walk around the building was never just a walk when we had everything to talk about and spotting saran's aalu lmao.</p>
+            </details>
+            <details class="memory-stop" name="friendship-memories">
+              <summary><span class="memory-stop-number">03</span><span class="memory-stop-title">infinite photo session</span><span class="memory-stop-icon" aria-hidden="true">+</span></summary>
+              <p>The photos, the candid shots, and all the laughing in between. Obviously, we needed one more picture.</p>
+            </details>
+            <details class="memory-stop" name="friendship-memories">
+              <summary><span class="memory-stop-number">04</span><span class="memory-stop-title">Dance, then heart-to-heart</span><span class="memory-stop-icon" aria-hidden="true">+</span></summary>
+              <p>Dance practices and fun at my place, followed by honest friendship and relationship talks that felt like our own little therapy session.</p>
+            </details>
+            <details class="memory-stop" name="friendship-memories">
+              <summary><span class="memory-stop-number">05</span><span class="memory-stop-title">The lunch-line chronicles</span><span class="memory-stop-icon" aria-hidden="true">+</span></summary>
+              <p>Lunch queues, staircase banters,  gossip, and games that made even waiting around fun.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="memory-letter-section" aria-labelledby="memory-letter-title">
+          <p class="memory-eyebrow">From Neha</p>
+          <h3 id="memory-letter-title">A letter, Janani</h3>
+          <div class="memory-letter">
+            <p>Dear Janani,</p>
+            <p>I still remember meeting you on July 7 at the office during our internship. We became so close so quickly, and it honestly felt like finding a friendship I had been hoping for.</p>
+            <p>Our break-time talks, lunch-time fun, standing in line and laughing together, staircase gossip, games, walks around the building, Onam clicks, dance practice and every conversation meant so much to me. The day you guys came to my home, all the dancing together and sharing our friendship talks, relationship talks and therapy sessions, is a memory I will always hold close.</p>
+            <p class="memory-sign">With all my love,<br>Neha</p>
+          </div>
+        </section>
+
+        <footer class="memory-footer">
+          <h3>Go make this next chapter so you.</h3>
+          <p>I'll miss having you nearby, Janani. Save me a story for when I see you next.</p>
+          <div class="memory-actions">
+            <button class="memory-nav-button" id="memory-play-button" type="button">Play again</button>
+            <button class="pixel-button" id="memory-back-footer" type="button">Back to the letter</button>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+  <script src="adventure.js" defer></script>
+</body>
+</html>
